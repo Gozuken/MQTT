@@ -1,0 +1,43 @@
+@model DeviceDetailsViewModel
+@{ ViewData["Title"] = Model.Device.Name; }
+
+<h2>@Model.Device.Name <small class="text-muted">#@Model.Device.Id · @Model.Device.Location</small></h2>
+
+<div class="mb-3">
+    <form asp-action="Command" asp-route-id="@Model.Device.Id" method="post" class="d-inline">
+        <button name="cmd" value="on" class="btn btn-success">Aç</button>
+        <button name="cmd" value="off" class="btn btn-secondary">Kapat</button>
+    </form>
+    <a asp-action="Details" asp-route-id="@Model.Device.Id" class="btn btn-outline-primary">Yenile</a>
+</div>
+
+<h4>Alarm Kuralları</h4>
+<form asp-action="AddRule" method="post" class="row g-2 mb-2">
+    <input type="hidden" name="DeviceId" value="@Model.Device.Id" />
+    <div class="col"><input name="Metric" class="form-control" placeholder="temperature" required /></div>
+    <div class="col-auto">
+        <select name="Operator" class="form-select"><option>&gt;</option><option>&lt;</option></select>
+    </div>
+    <div class="col"><input name="Threshold" type="number" step="any" class="form-control" placeholder="30" required /></div>
+    <div class="col-auto"><button class="btn btn-primary">Kural Ekle</button></div>
+</form>
+<ul>
+    @foreach (var r in Model.Rules)
+    {
+        <li>
+            @r.Metric @r.Operator @r.Threshold
+            <form asp-action="DeleteRule" asp-route-id="@r.Id" asp-route-deviceId="@r.DeviceId" method="post" class="d-inline">
+                <button class="btn btn-link btn-sm text-danger">sil</button>
+            </form>
+        </li>
+    }
+</ul>
+
+<h4>Son Ölçümler</h4>
+<table class="table table-sm">
+    <tr><th>Zaman</th><th>Metrik</th><th>Değer</th></tr>
+    @foreach (var t in Model.Telemetry)
+    {
+        <tr><td>@t.CreatedAt.ToLocalTime().ToString("HH:mm:ss")</td><td>@t.Metric</td><td>@t.Value</td></tr>
+    }
+</table>

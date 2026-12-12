@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MQTT Panel</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand bg-dark navbar-dark mb-3">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Devices" asp-action="Index">MQTT Panel</a>
+            <div class="navbar-nav">
+                <a class="nav-link" asp-controller="Devices" asp-action="Index">Cihazlar</a>
+                <a class="nav-link" asp-controller="Alarms" asp-action="Index">Alarmlar</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container">
+        @RenderBody()
+    </main>
+</body>
+</html>

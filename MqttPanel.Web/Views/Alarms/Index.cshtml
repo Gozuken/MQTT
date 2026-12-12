@@ -1,0 +1,15 @@
+@model List<Alarm>
+@{ ViewData["Title"] = "Alarmlar"; }
+
+<h2>Alarmlar</h2>
+<table class="table">
+    <tr><th>Zaman</th><th>Cihaz</th><th>Mesaj</th></tr>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.CreatedAt.ToLocalTime().ToString("dd.MM HH:mm:ss")</td>
+            <td><a asp-controller="Devices" asp-action="Details" asp-route-id="@a.DeviceId">#@a.DeviceId</a></td>
+            <td>@a.Message</td>
+        </tr>
+    }
+</table>
