@@ -6,12 +6,12 @@ namespace MqttPanel.Api.Controllers;
 
 public abstract class CrudController<T>(IRepository<T> repo) : ReadController<T>(repo) where T : BaseEntity
 {
-    private readonly IWriteRepository<T> _write = repo;
+    protected readonly IWriteRepository<T> Write = repo;
 
     [HttpPost]
     public T Create(T entity)
     {
-        _write.Add(entity);
+        Write.Add(entity);
         return entity;
     }
 
@@ -19,14 +19,14 @@ public abstract class CrudController<T>(IRepository<T> repo) : ReadController<T>
     public IActionResult Update(int id, T entity)
     {
         entity.Id = id;
-        _write.Update(entity);
+        Write.Update(entity);
         return NoContent();
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
-        _write.Delete(id);
+        Write.Delete(id);
         return NoContent();
     }
 }

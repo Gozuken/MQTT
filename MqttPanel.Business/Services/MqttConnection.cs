@@ -18,7 +18,7 @@ public class MqttConnection : IMqttPublisher, IMqttSubscriber
     public async Task PublishAsync(string topic, string payload)
     {
         await ConnectAsync();
-        await _client.PublishStringAsync(topic, payload);
+        await _client.PublishStringAsync(topic, payload, retain: true);
     }
 
     public async Task SubscribeAsync(string topic, Func<string, string, Task> onMessage)

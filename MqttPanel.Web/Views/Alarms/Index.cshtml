@@ -1,15 +1,32 @@
 @model List<Alarm>
-@{ ViewData["Title"] = "Alarmlar"; }
+@{
+    ViewData["Title"] = "Alarmlar";
+    var names = (Dictionary<int, string>)ViewBag.DeviceNames;
+}
 
-<h2>Alarmlar</h2>
-<table class="table">
-    <tr><th>Zaman</th><th>Cihaz</th><th>Mesaj</th></tr>
-    @foreach (var a in Model)
+<div class="page-head">
+    <h1>Alarmlar</h1>
+    <span class="muted">@Model.Count kayıt</span>
+</div>
+
+<div class="panel">
+    <table>
+        <tr><th>Zaman</th><th>Cihaz</th><th>Mesaj</th></tr>
+        @foreach (var a in Model)
+        {
+            <tr class="alarm-row">
+                <td class="mono muted">@a.CreatedAt.ToLocalTime().ToString("dd.MM HH:mm:ss")</td>
+                <td>
+                    <a asp-controller="Devices" asp-action="Details" asp-route-id="@a.DeviceId">
+                        @names.GetValueOrDefault(a.DeviceId, $"#{a.DeviceId}")
+                    </a>
+                </td>
+                <td class="text-alarm">@a.Message</td>
+            </tr>
+        }
+    </table>
+    @if (!Model.Any())
     {
-        <tr>
-            <td>@a.CreatedAt.ToLocalTime().ToString("dd.MM HH:mm:ss")</td>
-            <td><a asp-controller="Devices" asp-action="Details" asp-route-id="@a.DeviceId">#@a.DeviceId</a></td>
-            <td>@a.Message</td>
-        </tr>
+        <div class="empty">Alarm yok.</div>
     }
-</table>
+</div>

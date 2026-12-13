@@ -7,15 +7,23 @@ namespace MqttPanel.Web.Controllers;
 
 public class DevicesController(IApiClient api) : Controller
 {
-    public async Task<IActionResult> Index() =>
-        View(await api.GetAsync<List<Device>>("api/devices"));
+    public async Task<IActionResult> Index()
+    {
+        ViewBag.Alarms = await api.GetAsync<List<Alarm>>("api/alarms");
+        return View(await api.GetAsync<List<Device>>("api/devices"));
+    }
 
     public async Task<IActionResult> Details(int id)
     {
         var device = await api.GetAsync<Device>($"api/devices/{id}");
         var telemetry = await api.GetAsync<List<Telemetry>>($"api/telemetry/device/{id}");
         var rules = await api.GetAsync<List<AlarmRule>>("api/alarmrules");
-        return View(new DeviceDetailsViewModel(device!, telemetry!, rules!.Where(r => r.DeviceId == id).ToList()));
+        var alarms = await api.GetAsync<List<Alarm>>("api/alarms");
+        return View(new DeviceDetailsViewModel(
+            device!,
+            telemetry!,
+            rules!.Where(r => r.DeviceId == id).ToList(),
+            alarms!.Where(a => a.DeviceId == id).OrderByDescending(a => a.CreatedAt).Take(5).ToList()));
     }
 
     [HttpPost]

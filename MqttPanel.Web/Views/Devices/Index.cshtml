@@ -1,27 +1,41 @@
 @model List<Device>
-@{ ViewData["Title"] = "Cihazlar"; }
+@{
+    ViewData["Title"] = "Cihazlar";
+    var alarms = (List<Alarm>)ViewBag.Alarms;
+    var lastHour = alarms.Count(a => a.CreatedAt > DateTime.UtcNow.AddHours(-1));
+}
 
-<h2>Cihazlar</h2>
+<div class="page-head">
+    <h1>Cihazlar</h1>
+</div>
 
-<form asp-action="Create" method="post" class="row g-2 mb-3">
-    <div class="col"><input name="Name" class="form-control" placeholder="Cihaz adı" required /></div>
-    <div class="col"><input name="Location" class="form-control" placeholder="Konum" /></div>
-    <div class="col-auto"><button class="btn btn-primary">Ekle</button></div>
-</form>
+<div class="grid" style="margin-bottom: 24px">
+    <div class="kpi"><span>Toplam cihaz</span><b>@Model.Count</b></div>
+    <div class="kpi"><span>Çalışan</span><b>@Model.Count(d => d.IsOn)</b></div>
+    <div class="kpi @(lastHour > 0 ? "alarm" : "")"><span>Son 1 saat alarm</span><b>@lastHour</b></div>
+</div>
 
-<table class="table">
-    <tr><th>Id</th><th>Ad</th><th>Konum</th><th></th></tr>
+<div class="grid" style="margin-bottom: 24px">
     @foreach (var d in Model)
     {
-        <tr>
-            <td>@d.Id</td>
-            <td><a asp-action="Details" asp-route-id="@d.Id">@d.Name</a></td>
-            <td>@d.Location</td>
-            <td>
-                <form asp-action="Delete" asp-route-id="@d.Id" method="post">
-                    <button class="btn btn-sm btn-outline-danger">Sil</button>
-                </form>
-            </td>
-        </tr>
+        var inAlarm = alarms.Any(a => a.DeviceId == d.Id && a.CreatedAt > DateTime.UtcNow.AddMinutes(-1));
+        <a class="card @(d.IsOn ? "on" : "") @(inAlarm ? "alarm" : "")" asp-action="Details" asp-route-id="@d.Id">
+            <div class="card-head">
+                <span class="led @(d.IsOn ? "on" : "")"></span>
+                <b>@d.Name</b>
+                <span class="tag">#@d.Id</span>
+            </div>
+            <div class="muted">@d.Location</div>
+            <div class="state">@(d.IsOn ? "ÇALIŞIYOR" : "DURDU")@(inAlarm ? " · ALARM" : "")</div>
+        </a>
     }
-</table>
+</div>
+
+<div class="panel">
+    <h2>Yeni cihaz</h2>
+    <form asp-action="Create" method="post" class="inline">
+        <input name="Name" placeholder="Cihaz adı" required />
+        <input name="Location" placeholder="Konum" />
+        <button class="primary">Ekle</button>
+    </form>
+</div>

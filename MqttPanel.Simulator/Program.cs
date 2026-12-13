@@ -2,7 +2,7 @@ using System.Text.Json;
 using MQTTnet;
 
 int deviceId = args.Length > 0 ? int.Parse(args[0]) : 1;
-bool running = true;
+bool running = false;
 
 var client = new MqttClientFactory().CreateMqttClient();
 await client.ConnectAsync(new MqttClientOptionsBuilder().WithTcpServer("localhost", 1883).Build());
@@ -15,7 +15,7 @@ client.ApplicationMessageReceivedAsync += e =>
     return Task.CompletedTask;
 };
 await client.SubscribeAsync($"devices/{deviceId}/commands");
-Console.WriteLine($"Cihaz {deviceId} çalışıyor...");
+Console.WriteLine($"Cihaz {deviceId} bağlandı, komut bekleniyor...");
 
 var random = new Random();
 while (true)

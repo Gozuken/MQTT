@@ -4,20 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - MQTT Panel</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <nav class="navbar navbar-expand bg-dark navbar-dark mb-3">
-        <div class="container">
-            <a class="navbar-brand" asp-controller="Devices" asp-action="Index">MQTT Panel</a>
-            <div class="navbar-nav">
-                <a class="nav-link" asp-controller="Devices" asp-action="Index">Cihazlar</a>
-                <a class="nav-link" asp-controller="Alarms" asp-action="Index">Alarmlar</a>
-            </div>
-        </div>
-    </nav>
-    <main class="container">
+    <header class="topbar">
+        <a class="brand" asp-controller="Devices" asp-action="Index">MQTT PANEL</a>
+        <nav>
+            <a asp-controller="Devices" asp-action="Index">Cihazlar</a>
+            <a asp-controller="Alarms" asp-action="Index">Alarmlar</a>
+        </nav>
+        <span class="clock">Güncelleme @DateTime.Now.ToString("HH:mm:ss")</span>
+    </header>
+    <main>
         @RenderBody()
     </main>
+    <script>
+        setInterval(() => {
+            const fields = [...document.querySelectorAll("input:not([type=hidden])")];
+            if (!document.querySelector(":focus") && fields.every(f => !f.value)) location.reload();
+        }, 5000);
+    </script>
 </body>
 </html>
