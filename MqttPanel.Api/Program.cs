@@ -5,17 +5,20 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using MqttPanel.Business.Checks;
-using MqttPanel.DataAccess;
+using MqttPanel.Business.Mqtt;
 using MqttPanel.Business.Services;
-using MqttPanel.Business.Workers;
+using MqttPanel.DataAccess;
 
-CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture; // 24.5 (virgül değil nokta)
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 var config = builder.Configuration;
 
 services.AddControllers();
+services.AddCors(o => o.AddDefaultPolicy(p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
+
+// Swagger'da "Authorize" butonu ile token girilebilsin
 services.AddSwaggerGen(o =>
 {
     var bearer = new OpenApiSecurityScheme
@@ -28,6 +31,7 @@ services.AddSwaggerGen(o =>
     o.AddSecurityRequirement(new OpenApiSecurityRequirement { [bearer] = [] });
 });
 
+// JWT: istekteki token'ın bizim anahtarımızla imzalandığını kontrol eder
 services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(o => o.TokenValidationParameters = new TokenValidationParameters
     {
@@ -35,18 +39,21 @@ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         ValidateAudience = false,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["Jwt:Key"]!))
     });
+
 services.AddDbContext<AppDbContext>(o => o.UseNpgsql(config.GetConnectionString("Default")));
 
+// Scoped: her istek (veya MQTT mesajı) için yeni nesne, DbContext ile aynı ömür
 services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-services.AddScoped(typeof(IReadRepository<>), typeof(Repository<>));
-services.AddScoped(typeof(IWriteRepository<>), typeof(Repository<>));
-services.AddScoped<IAlarmChecker, AlarmChecker>();
+services.AddScoped<IDeviceService, DeviceService>();
 services.AddScoped<ITelemetryService, TelemetryService>();
+services.AddScoped<IAlarmService, AlarmService>();
 services.AddScoped<IAuthService, AuthService>();
 
+// Transient: durumu olmayan küçük nesneler, her istendiğinde yeni
 services.AddTransient<IThresholdCheck, GreaterThanCheck>();
 services.AddTransient<IThresholdCheck, LessThanCheck>();
 
+// Singleton: uygulama boyunca tek MQTT bağlantısı
 services.AddSingleton<MqttConnection>();
 services.AddSingleton<IMqttPublisher>(sp => sp.GetRequiredService<MqttConnection>());
 services.AddSingleton<IMqttSubscriber>(sp => sp.GetRequiredService<MqttConnection>());
@@ -54,19 +61,15 @@ services.AddHostedService<MqttListener>();
 
 var app = builder.Build();
 
+// Veritabanı ve tablolar yoksa oluştur
 using (var scope = app.Services.CreateScope())
-{
     scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureCreated();
-    var auth = scope.ServiceProvider.GetRequiredService<IAuthService>();
-    foreach (var u in config.GetSection("Users").GetChildren())
-        auth.AddUser(u["Username"]!, u["Password"]!, u["Role"]!);
-}
 
 app.UseSwagger();
 app.UseSwaggerUI();
-
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+app.MapControllers().RequireAuthorization(); // Tüm API'ler JWT ile korunur
 app.Run();

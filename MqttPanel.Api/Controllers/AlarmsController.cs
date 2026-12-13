@@ -1,6 +1,13 @@
-using MqttPanel.DataAccess;
+using Microsoft.AspNetCore.Mvc;
+using MqttPanel.Business.Services;
 using MqttPanel.Core.Models;
 
 namespace MqttPanel.Api.Controllers;
 
-public class AlarmsController(IReadRepository<Alarm> repo) : ReadController<Alarm>(repo);
+[ApiController]
+[Route("api/alarms")]
+public class AlarmsController(IAlarmService alarms) : ControllerBase
+{
+    [HttpGet]
+    public List<Alarm> GetAll(int? deviceId) => alarms.GetAlarms(deviceId);
+}

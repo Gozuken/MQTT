@@ -1,12 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using MqttPanel.DataAccess;
+using MqttPanel.Business.Services;
 using MqttPanel.Core.Models;
 
 namespace MqttPanel.Api.Controllers;
 
-public class TelemetryController(IReadRepository<Telemetry> repo) : ReadController<Telemetry>(repo)
+[ApiController]
+[Route("api/telemetry")]
+public class TelemetryController(ITelemetryService telemetry) : ControllerBase
 {
-    [HttpGet("device/{deviceId}")]
-    public List<Telemetry> ByDevice(int deviceId) =>
-        Repo.Find(t => t.DeviceId == deviceId).OrderByDescending(t => t.CreatedAt).Take(50).ToList();
+    [HttpGet]
+    public List<Telemetry> GetByDevice(int deviceId) => telemetry.GetByDevice(deviceId);
 }

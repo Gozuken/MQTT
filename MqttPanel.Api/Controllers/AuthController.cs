@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MqttPanel.Business.Services;
 using MqttPanel.Core.Dtos;
@@ -5,7 +6,8 @@ using MqttPanel.Core.Dtos;
 namespace MqttPanel.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/auth")]
+[AllowAnonymous] // Token almak için giriş yapılmamış olmak gerekir
 public class AuthController(IAuthService auth) : ControllerBase
 {
     [HttpPost("login")]
