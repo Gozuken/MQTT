@@ -38,6 +38,17 @@ dotnet run --project MqttPanel.Simulator -- 1
 
 Veritabanı ve tablolar ilk çalıştırmada otomatik oluşturulur.
 
+## Giriş ve roller
+
+İlk çalıştırmada `appsettings.json` içindeki `Admin` bilgileriyle bir yönetici hesabı oluşturulur (varsayılan: `admin` / `admin123`).
+
+| Rol | Yetki |
+|---|---|
+| `Admin` | Her şey: cihaz, kural ve kullanıcı ekleme/silme |
+| `User` | İzleme ve cihaza başlat/durdur komutu |
+
+API, JWT ile korunur. Web arayüzü girişte API'den token alır ve her istekte gönderir.
+
 ## MQTT topic'leri
 
 | Topic | Yön | Örnek |
@@ -47,10 +58,13 @@ Veritabanı ve tablolar ilk çalıştırmada otomatik oluşturulur.
 
 ## API
 
-API'yi denemek için Swagger: `http://localhost:5100/swagger`
+API'yi denemek için Swagger: `http://localhost:5100/swagger`. Önce `POST /api/Auth/login` ile token al, sonra sağ üstteki **Authorize** butonuna yapıştır.
 
 | Metot | Adres |
 |---|---|
+| POST | `/api/auth/login` |
+| GET, POST | `/api/users` (Admin) |
+| DELETE | `/api/users/{id}` (Admin) |
 | GET, POST | `/api/devices` |
 | GET, PUT, DELETE | `/api/devices/{id}` |
 | POST | `/api/devices/{id}/command/{cmd}` |

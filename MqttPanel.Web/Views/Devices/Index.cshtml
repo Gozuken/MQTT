@@ -31,11 +31,14 @@
     }
 </div>
 
-<div class="panel">
-    <h2>Yeni cihaz</h2>
-    <form asp-action="Create" method="post" class="inline">
-        <input name="Name" placeholder="Cihaz adı" required />
-        <input name="Location" placeholder="Konum" />
-        <button class="primary">Ekle</button>
-    </form>
-</div>
+@if (User.IsInRole("Admin"))
+{
+    <div class="panel">
+        <h2>Yeni cihaz</h2>
+        <form asp-action="Create" method="post" class="inline">
+            <input name="Name" placeholder="Cihaz adı" required />
+            <input name="Location" placeholder="Konum" />
+            <button class="primary">Ekle</button>
+        </form>
+    </div>
+}

@@ -9,4 +9,5 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Telemetry> Telemetries => Set<Telemetry>();
     public DbSet<AlarmRule> AlarmRules => Set<AlarmRule>();
     public DbSet<Alarm> Alarms => Set<Alarm>();
+    public DbSet<User> Users => Set<User>();
 }
