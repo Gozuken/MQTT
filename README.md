@@ -47,6 +47,8 @@ Veritabanı ve tablolar ilk çalıştırmada otomatik oluşturulur.
 
 ## API
 
+API'yi denemek için Swagger: `http://localhost:5100/swagger`
+
 | Metot | Adres |
 |---|---|
 | GET, POST | `/api/devices` |
