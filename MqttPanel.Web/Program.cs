@@ -14,7 +14,12 @@ builder.Services.AddControllersWithViews(o =>
     o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
 });
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(o => o.LoginPath = "/Account/Login");
+    .AddCookie(o =>
+    {
+        o.LoginPath = "/Account/Login";
+        o.ExpireTimeSpan = TimeSpan.FromHours(8); // API token'ı ile aynı süre
+        o.SlidingExpiration = false;
+    });
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddHttpClient<IApiClient, ApiClient>(c =>
