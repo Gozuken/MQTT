@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MqttPanel.DataAccess;
 using MqttPanel.Core.Models;
@@ -6,7 +5,6 @@ using MqttPanel.Core.Models;
 namespace MqttPanel.Api.Controllers;
 
 [ApiController]
-[Authorize]
 [Route("api/[controller]")]
 public abstract class ReadController<T>(IReadRepository<T> repo) : ControllerBase where T : BaseEntity
 {

@@ -7,36 +7,22 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <header class="topbar">
-            <a class="brand" asp-controller="Devices" asp-action="Index">MQTT PANEL</a>
-            <nav>
-                <a asp-controller="Devices" asp-action="Index">Cihazlar</a>
-                <a asp-controller="Alarms" asp-action="Index">Alarmlar</a>
-                @if (User.IsInRole("Admin"))
-                {
-                    <a asp-controller="Users" asp-action="Index">Kullanıcılar</a>
-                }
-            </nav>
-            <span class="clock">Güncelleme @DateTime.Now.ToString("HH:mm:ss")</span>
-            <span class="muted">@User.Identity.Name</span>
-            <form asp-controller="Account" asp-action="Logout" method="post">
-                <button class="link">Çıkış</button>
-            </form>
-        </header>
-    }
+    <header class="topbar">
+        <a class="brand" asp-controller="Devices" asp-action="Index">MQTT PANEL</a>
+        <nav>
+            <a asp-controller="Devices" asp-action="Index">Cihazlar</a>
+            <a asp-controller="Alarms" asp-action="Index">Alarmlar</a>
+        </nav>
+        <span class="clock">Güncelleme @DateTime.Now.ToString("HH:mm:ss")</span>
+    </header>
     <main>
         @RenderBody()
     </main>
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <script>
-            setInterval(() => {
-                const fields = [...document.querySelectorAll("input:not([type=hidden])")];
-                if (!document.querySelector(":focus") && fields.every(f => !f.value)) location.reload();
-            }, 5000);
-        </script>
-    }
+    <script>
+        setInterval(() => {
+            const fields = [...document.querySelectorAll("input:not([type=hidden])")];
+            if (!document.querySelector(":focus") && fields.every(f => !f.value)) location.reload();
+        }, 5000);
+    </script>
 </body>
 </html>

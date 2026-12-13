@@ -29,12 +29,9 @@
             <button name="cmd" value="on" class="start" disabled="@d.IsOn">Başlat</button>
             <button name="cmd" value="off" disabled="@(!d.IsOn)">Durdur</button>
         </form>
-        @if (User.IsInRole("Admin"))
-        {
-            <form asp-action="Delete" asp-route-id="@d.Id" method="post" onsubmit="return confirm('Cihaz silinsin mi?')">
-                <button class="danger">Sil</button>
-            </form>
-        }
+        <form asp-action="Delete" asp-route-id="@d.Id" method="post" onsubmit="return confirm('Cihaz silinsin mi?')">
+            <button class="danger">Sil</button>
+        </form>
     </div>
 </div>
 
@@ -71,12 +68,9 @@
                         <td>@Label(r.Metric)</td>
                         <td class="num">@r.Operator @r.Threshold @Unit(r.Metric)</td>
                         <td style="width: 1%">
-                            @if (User.IsInRole("Admin"))
-                            {
-                                <form asp-action="DeleteRule" asp-route-id="@r.Id" asp-route-deviceId="@r.DeviceId" method="post">
-                                    <button class="link" title="Sil">✕</button>
-                                </form>
-                            }
+                            <form asp-action="DeleteRule" asp-route-id="@r.Id" asp-route-deviceId="@r.DeviceId" method="post">
+                                <button class="link" title="Sil">✕</button>
+                            </form>
                         </td>
                     </tr>
                 }
@@ -85,16 +79,13 @@
             {
                 <div class="empty">Kural yok.</div>
             }
-            @if (User.IsInRole("Admin"))
-            {
-                <form asp-action="AddRule" method="post" class="inline" style="margin-top: 12px">
-                    <input type="hidden" name="DeviceId" value="@d.Id" />
-                    <input name="Metric" placeholder="temperature" required />
-                    <select name="Operator"><option>&gt;</option><option>&lt;</option></select>
-                    <input name="Threshold" type="number" step="any" placeholder="30" required />
-                    <button class="primary">Ekle</button>
-                </form>
-            }
+            <form asp-action="AddRule" method="post" class="inline" style="margin-top: 12px">
+                <input type="hidden" name="DeviceId" value="@d.Id" />
+                <input name="Metric" placeholder="temperature" required />
+                <select name="Operator"><option>&gt;</option><option>&lt;</option></select>
+                <input name="Threshold" type="number" step="any" placeholder="30" required />
+                <button class="primary">Ekle</button>
+            </form>
         </div>
 
         <div class="panel">
