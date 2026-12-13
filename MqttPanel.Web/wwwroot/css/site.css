@@ -156,3 +156,7 @@ button:disabled { opacity: .4; cursor: default; }
 .empty { color: var(--muted); padding: 8px 0; }
 
 @media (max-width: 800px) { .columns { grid-template-columns: 1fr; } }
+
+.login { max-width: 340px; margin: 15vh auto 0; padding: 28px; }
+.login .brand { display: block; margin-bottom: 20px; text-align: center; }
+.login form { display: flex; flex-direction: column; gap: 10px; }

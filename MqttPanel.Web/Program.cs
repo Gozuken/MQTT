@@ -1,11 +1,21 @@
 using System.Globalization;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using MqttPanel.Web.Services;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(o =>
+{
+    o.Filters.Add(new AuthorizeFilter());
+    o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(o => o.LoginPath = "/Account/Login");
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddHttpClient<IApiClient, ApiClient>(c =>
     c.BaseAddress = new Uri(builder.Configuration["ApiUrl"]!));
@@ -13,5 +23,7 @@ builder.Services.AddHttpClient<IApiClient, ApiClient>(c =>
 var app = builder.Build();
 
 app.UseStaticFiles();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllerRoute("default", "{controller=Devices}/{action=Index}/{id?}");
 app.Run();

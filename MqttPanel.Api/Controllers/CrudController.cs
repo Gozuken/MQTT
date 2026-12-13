@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MqttPanel.DataAccess;
 using MqttPanel.Core.Models;
@@ -8,6 +9,7 @@ public abstract class CrudController<T>(IRepository<T> repo) : ReadController<T>
 {
     protected readonly IWriteRepository<T> Write = repo;
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public T Create(T entity)
     {
@@ -15,6 +17,7 @@ public abstract class CrudController<T>(IRepository<T> repo) : ReadController<T>
         return entity;
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id}")]
     public IActionResult Update(int id, T entity)
     {
@@ -23,6 +26,7 @@ public abstract class CrudController<T>(IRepository<T> repo) : ReadController<T>
         return NoContent();
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {

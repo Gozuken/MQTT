@@ -7,14 +7,19 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <header class="topbar">
-        <a class="brand" asp-controller="Devices" asp-action="Index">MQTT PANEL</a>
-        <nav>
-            <a asp-controller="Devices" asp-action="Index">Cihazlar</a>
-            <a asp-controller="Alarms" asp-action="Index">Alarmlar</a>
-        </nav>
-        <span class="clock">Güncelleme @DateTime.Now.ToString("HH:mm:ss")</span>
-    </header>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <header class="topbar">
+            <a class="brand" asp-controller="Devices" asp-action="Index">MQTT PANEL</a>
+            <nav>
+                <a asp-controller="Devices" asp-action="Index">Cihazlar</a>
+                <a asp-controller="Alarms" asp-action="Index">Alarmlar</a>
+            </nav>
+            <span class="clock">Güncelleme @DateTime.Now.ToString("HH:mm:ss")</span>
+            <span class="muted">@User.Identity.Name</span>
+            <form asp-controller="Account" asp-action="Logout" method="post"><button class="link">Çıkış</button></form>
+        </header>
+    }
     <main>
         @RenderBody()
     </main>
