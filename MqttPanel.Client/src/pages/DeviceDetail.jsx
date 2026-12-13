@@ -98,7 +98,7 @@ export default function DeviceDetail() {
       )}
 
       <section className="two-col">
-        <Rules deviceId={device.id} rules={rules} isAdmin={isAdmin} onChange={reload} />
+        <Rules deviceId={device.id} metrics={metrics} rules={rules} isAdmin={isAdmin} onChange={reload} />
 
         <div className="card">
           <div className="card-head"><h2><Bell size={16} /> Son alarmlar</h2></div>
@@ -121,12 +121,16 @@ export default function DeviceDetail() {
   )
 }
 
-function Rules({ deviceId, rules, isAdmin, onChange }) {
-  const [form, setForm] = useState({ metric: 'temperature', operator: '>', threshold: '' })
+function Rules({ deviceId, metrics, rules, isAdmin, onChange }) {
+  const [form, setForm] = useState({ metric: '', operator: '>', threshold: '' })
+
+  // Seçenekler: bu cihazdan gelen metrikler (henüz ölçüm yoksa bilinen metrikler)
+  const options = metrics.length > 0 ? metrics : knownMetrics
+  const metric = options.includes(form.metric) ? form.metric : options[0]
 
   const add = async (e) => {
     e.preventDefault()
-    await api('/api/rules', { method: 'POST', body: { ...form, deviceId, threshold: Number(form.threshold) } })
+    await api('/api/rules', { method: 'POST', body: { ...form, metric, deviceId, threshold: Number(form.threshold) } })
     setForm({ ...form, threshold: '' })
     onChange()
   }
@@ -157,8 +161,8 @@ function Rules({ deviceId, rules, isAdmin, onChange }) {
 
       {isAdmin && (
         <form className="rule-form" onSubmit={add}>
-          <select value={form.metric} onChange={(e) => setForm({ ...form, metric: e.target.value })}>
-            {knownMetrics.map((m) => <option key={m} value={m}>{metricInfo(m).label}</option>)}
+          <select value={metric} onChange={(e) => setForm({ ...form, metric: e.target.value })}>
+            {options.map((m) => <option key={m} value={m}>{metricInfo(m).label}</option>)}
           </select>
           <select value={form.operator} onChange={(e) => setForm({ ...form, operator: e.target.value })}>
             <option value=">">&gt; büyükse</option>

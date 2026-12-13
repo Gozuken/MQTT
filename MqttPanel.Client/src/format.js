@@ -1,17 +1,20 @@
-import { Activity, Droplets, Thermometer } from 'lucide-react'
+import { Activity, Droplets, Sun, Thermometer } from 'lucide-react'
 
+// Panel her metriği otomatik gösterir. Bu liste sadece bilinen metriklere
+// Türkçe ad, birim, ikon ve renk verir; listede olmayanlar genel görünümle çıkar.
 // Renkler: dataviz paletinin koyu tema adımları (her metrik kendi grafiğinde, tek seri)
 const METRICS = {
   temperature: { label: 'Sıcaklık', unit: '°C', color: '#e76624', icon: Thermometer },
   humidity: { label: 'Nem', unit: '%', color: '#338ced', icon: Droplets },
+  light: { label: 'Işık', unit: 'lux', color: '#d28e05', icon: Sun },
 }
 
 export const metricInfo = (metric) =>
-  METRICS[metric] ?? { label: metric, unit: '', color: '#9887ef', icon: Activity }
+  METRICS[metric] ?? { label: metric.charAt(0).toUpperCase() + metric.slice(1), unit: '', color: '#9887ef', icon: Activity }
 
 export const knownMetrics = Object.keys(METRICS)
 
-// Ölçümlerdeki metrikler, her zaman aynı sırada (önce sıcaklık, sonra nem)
+// Ölçümlerdeki metrikler, her zaman aynı sırada (önce bilinenler, sonra diğerleri)
 export const metricsOf = (telemetry) => {
   const order = (m) => (knownMetrics.includes(m) ? knownMetrics.indexOf(m) : 99)
   return [...new Set(telemetry.map((t) => t.metric))].sort((a, b) => order(a) - order(b))
