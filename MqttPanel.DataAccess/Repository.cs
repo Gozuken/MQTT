@@ -1,5 +1,4 @@
 using System.Linq.Expressions;
-using MqttPanel.Data;
 using MqttPanel.Core.Models;
 
 namespace MqttPanel.DataAccess;

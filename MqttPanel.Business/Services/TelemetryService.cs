@@ -4,10 +4,16 @@ using MqttPanel.Core.Models;
 
 namespace MqttPanel.Business.Services;
 
-public class TelemetryService(IWriteRepository<Telemetry> repo, IAlarmChecker alarmChecker) : ITelemetryService
+public class TelemetryService(
+    IReadRepository<Device> devices,
+    IWriteRepository<Telemetry> repo,
+    IAlarmChecker alarmChecker) : ITelemetryService
 {
     public void Save(int deviceId, string json)
     {
+        if (devices.GetById(deviceId) == null)
+            throw new InvalidOperationException($"Kayıtsız cihaz: {deviceId}");
+
         var values = JsonSerializer.Deserialize<Dictionary<string, double>>(json)!;
         foreach (var (metric, value) in values)
         {

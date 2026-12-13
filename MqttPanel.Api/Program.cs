@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using MqttPanel.Business.Checks;
-using MqttPanel.Data;
 using MqttPanel.DataAccess;
 using MqttPanel.Business.Services;
 using MqttPanel.Business.Workers;
@@ -17,7 +16,6 @@ var services = builder.Services;
 var config = builder.Configuration;
 
 services.AddControllers();
-services.AddEndpointsApiExplorer();
 services.AddSwaggerGen(o =>
 {
     var bearer = new OpenApiSecurityScheme

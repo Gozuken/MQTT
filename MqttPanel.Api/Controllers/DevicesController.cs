@@ -5,17 +5,25 @@ using MqttPanel.Core.Models;
 
 namespace MqttPanel.Api.Controllers;
 
-public class DevicesController(IRepository<Device> repo) : CrudController<Device>(repo)
+public class DevicesController(IRepository<Device> repo, IMqttPublisher mqtt) : CrudController<Device>(repo)
 {
+    // Yeni cihaz durmuş başlar; broker'da kalmış eski komut da silinir
+    public override Device Create(Device device)
+    {
+        device.IsOn = false;
+        base.Create(device);
+        mqtt.PublishAsync($"devices/{device.Id}/commands", "off").Wait();
+        return device;
+    }
+
+    // Durum burada değişmez, cihaz "status" ile onaylayınca değişir
     [HttpPost("{id}/command/{cmd}")]
-    public async Task<IActionResult> Command(int id, string cmd, [FromServices] IMqttPublisher mqtt)
+    public async Task<IActionResult> Command(int id, string cmd)
     {
         if (cmd is not ("on" or "off")) return BadRequest();
-        if (Repo.GetById(id) is not { } device) return NotFound();
+        if (Repo.GetById(id) == null) return NotFound();
 
-        device.IsOn = cmd == "on";
-        Write.Update(device);
         await mqtt.PublishAsync($"devices/{id}/commands", cmd);
-        return Ok();
+        return Accepted();
     }
 }

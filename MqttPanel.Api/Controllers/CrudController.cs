@@ -11,7 +11,7 @@ public abstract class CrudController<T>(IRepository<T> repo) : ReadController<T>
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public T Create(T entity)
+    public virtual T Create(T entity)
     {
         Write.Add(entity);
         return entity;

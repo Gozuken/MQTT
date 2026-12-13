@@ -9,8 +9,7 @@ MQTT ile cihazlardan gelen ölçümleri kaydeder, tanımlanan kurallara göre al
 | Proje | Katman |
 |---|---|
 | `MqttPanel.Core` | Common (Entity'ler) |
-| `MqttPanel.Data` | Data (DbContext) |
-| `MqttPanel.DataAccess` | Data Access (Interface, Repository) |
+| `MqttPanel.DataAccess` | Data (DbContext, Interface, Repository) |
 | `MqttPanel.Business` | Business (servisler, MQTT) |
 | `MqttPanel.Api` | Web API |
 | `MqttPanel.Web` | View (ASP.NET Core MVC) |
@@ -55,6 +54,7 @@ API JWT ile korunur. Web arayüzü girişte API'den token alır ve her istekte g
 |---|---|---|
 | `devices/{id}/telemetry` | Cihaz → Sunucu | `{"temperature":24.5,"humidity":40}` |
 | `devices/{id}/commands` | Sunucu → Cihaz | `on`, `off` |
+| `devices/{id}/status` | Cihaz → Sunucu | `on`, `off` (cihazın gerçek durumu) |
 
 ## API
 

@@ -25,7 +25,13 @@ public class MqttConnection : IMqttPublisher, IMqttSubscriber
     {
         await ConnectAsync();
         _client.ApplicationMessageReceivedAsync += e =>
-            onMessage(e.ApplicationMessage.Topic, e.ApplicationMessage.ConvertPayloadToString());
+        {
+            var msg = e.ApplicationMessage;
+            // Bu abonelik sadece kendi topic'ine uyan mesajları işler
+            if (MqttTopicFilterComparer.Compare(msg.Topic, topic) != MqttTopicFilterCompareResult.IsMatch)
+                return Task.CompletedTask;
+            return onMessage(msg.Topic, msg.ConvertPayloadToString());
+        };
         await _client.SubscribeAsync(topic);
     }
 

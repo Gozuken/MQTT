@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MqttPanel.Core.Models;
 
-namespace MqttPanel.Data;
+namespace MqttPanel.DataAccess;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {

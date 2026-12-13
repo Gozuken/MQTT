@@ -2,7 +2,6 @@
   <Project Path="MqttPanel.Api/MqttPanel.Api.csproj" />
   <Project Path="MqttPanel.Business/MqttPanel.Business.csproj" />
   <Project Path="MqttPanel.Core/MqttPanel.Core.csproj" />
-  <Project Path="MqttPanel.Data/MqttPanel.Data.csproj" />
   <Project Path="MqttPanel.DataAccess/MqttPanel.DataAccess.csproj" />
   <Project Path="MqttPanel.Simulator/MqttPanel.Simulator.csproj" />
   <Project Path="MqttPanel.Web/MqttPanel.Web.csproj" />
