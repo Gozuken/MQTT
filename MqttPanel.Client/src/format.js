@@ -1,4 +1,4 @@
-import { Activity, Droplets, Sun, Thermometer } from 'lucide-react'
+import { Activity, Droplets, Sun, Thermometer, Wind } from 'lucide-react'
 
 // Panel her metriği otomatik gösterir. Bu liste sadece bilinen metriklere
 // Türkçe ad, birim, ikon ve renk verir; listede olmayanlar genel görünümle çıkar.
@@ -7,6 +7,7 @@ const METRICS = {
   temperature: { label: 'Sıcaklık', unit: '°C', color: '#e76624', icon: Thermometer },
   humidity: { label: 'Nem', unit: '%', color: '#338ced', icon: Droplets },
   light: { label: 'Işık', unit: 'lux', color: '#d28e05', icon: Sun },
+  co2: { label: 'CO₂', unit: 'ppm', color: '#9887ef', icon: Wind },
 }
 
 export const metricInfo = (metric) =>

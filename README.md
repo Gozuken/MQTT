@@ -56,17 +56,19 @@ Kullanıcılar `MqttPanel.Api/appsettings.json` içindeki `Users` listesindedir.
 
 PostgreSQL ve Mosquitto çalışıyor olmalı (ikisi de Windows servisi). Veritabanı (`mqttpanel_v2`) ilk açılışta otomatik oluşur.
 
-En kolayı: proje kökündeki `start.bat` dosyasını çalıştır. API, arayüz ve simülatörü ayrı pencerelerde başlatır, tarayıcıyı açar. Başka seri numarası için: `start.bat SN-2000`.
+En kolayı: proje kökündeki `start.bat` dosyasını çalıştır. API, arayüz ve simülatörü ayrı pencerelerde başlatır, tarayıcıyı açar. Sadece bazı cihazlar için: `start.bat SN-1001 SN-1003`.
 
 Elle başlatmak için:
 
 ```
 dotnet run --project MqttPanel.Api
 cd MqttPanel.Client && npm install && npm run dev
-dotnet run --project MqttPanel.Simulator -- SN-1001
+dotnet run --project MqttPanel.Simulator
 ```
 
-Tarayıcıda `http://localhost:5200` adresini aç, panelden `SN-1001` seri numaralı bir cihaz ekle ve **Başlat**'a bas.
+Simülatör 6 cihazı tek pencerede çalıştırır: `SN-1001`–`SN-1006` (sıcaklık/nem, ışık, CO₂). Her cihaz Mosquitto'ya ayrı bağlanır. Sadece bazılarını çalıştırmak için seri numaralarını ver: `-- SN-1001 SN-1003`.
+
+Tarayıcıda `http://localhost:5200` adresini aç, panelde bir cihaza girip **Başlat**'a bas. Simülatördeki cihaz panelde kayıtlı değilse önce aynı seri numarasıyla ekle.
 
 ## API
 
