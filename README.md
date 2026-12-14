@@ -56,6 +56,10 @@ Kullanıcılar `MqttPanel.Api/appsettings.json` içindeki `Users` listesindedir.
 
 PostgreSQL ve Mosquitto çalışıyor olmalı (ikisi de Windows servisi). Veritabanı (`mqttpanel_v2`) ilk açılışta otomatik oluşur.
 
+En kolayı: proje kökündeki `start.bat` dosyasını çalıştır. API, arayüz ve simülatörü ayrı pencerelerde başlatır, tarayıcıyı açar. Başka seri numarası için: `start.bat SN-2000`.
+
+Elle başlatmak için:
+
 ```
 dotnet run --project MqttPanel.Api
 cd MqttPanel.Client && npm install && npm run dev
