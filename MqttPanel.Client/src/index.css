@@ -318,3 +318,56 @@ select.filter { width: auto; min-width: 200px; }
   .rule-form { grid-template-columns: 1fr 1fr; }
   .metric-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Ağ haritası ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 13px; }
+.legend span, .st { display: inline-flex; align-items: center; gap: 7px; }
+.lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #6e7681; flex: none; }
+.lg-dot.on { background: #3fb950; }
+.lg-dot.alarm { background: #f85149; }
+.lg-dot.idle { background: #8b93a1; }
+.lg-line { width: 22px; height: 2px; display: inline-block; background: repeating-linear-gradient(90deg, #58a6ff 0 6px, transparent 6px 10px); }
+
+.net-wrap { padding: 0; overflow: hidden; margin-bottom: 16px; }
+.net-svg { display: block; width: 100%; height: auto; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+
+/* Bağlantılar: taban çizgi + yön oku + akış animasyonu */
+.edge { transition: opacity .2s; }
+.edge.dim, .elabel.dim, .nd.dim { opacity: .25; }
+.ln { fill: none; stroke: #3a414b; stroke-width: 1.5; stroke-linecap: round; }
+.edge.on .ln { stroke: #58a6ff; stroke-opacity: .45; }
+.edge.alarm .ln { stroke: #f85149; stroke-opacity: .5; }
+.edge.idle .ln { stroke: #4b5563; }
+.edge.off .ln { stroke-dasharray: 4 6; }
+.flow { fill: none; stroke: #cfe3ff; stroke-linecap: round; stroke-dasharray: 2 16; animation: flow .9s linear infinite; }
+.edge.alarm .flow { stroke: #ffd2cf; }
+@keyframes flow { to { stroke-dashoffset: -18; } }
+
+.elabel rect { fill: var(--surface); stroke: #30363d; stroke-width: 1; }
+.elabel text { fill: #b4bcc8; font: 11.5px var(--mono); }
+.elabel.on rect { stroke: rgba(88, 166, 255, .45); }
+.elabel.alarm rect { stroke: rgba(248, 81, 73, .55); }
+.elabel.alarm text { fill: #ffb3ad; }
+
+.nd { transition: opacity .2s; }
+.nd-box { fill: var(--surface-2); stroke: var(--line); stroke-width: 1; }
+.nd-box.alarm { stroke: rgba(248, 81, 73, .7); }
+.nd.click { cursor: pointer; }
+.nd.click:hover .nd-box { fill: #222a34; stroke: #3a4554; }
+.nd-icon { color: var(--muted); }
+.nd-title { fill: var(--text); font-size: 15px; font-weight: 600; }
+.nd-meta { fill: #8b93a1; font: 12px var(--mono); }
+.nd-status { fill: #b4bcc8; font-size: 12.5px; }
+.nd-dot { fill: #6e7681; }
+.nd-dot.on { fill: #3fb950; }
+.nd-dot.alarm { fill: #f85149; }
+.nd-dot.idle { fill: #8b93a1; }
+
+.net-table td { padding: 12px 20px; }
+.net-table .small { font-size: 12.5px; color: #b8c4d6; }
+.head-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.net-svg { user-select: none; -webkit-user-select: none; }
+.nd { cursor: grab; touch-action: none; }
+.nd:active { cursor: grabbing; }
+
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }

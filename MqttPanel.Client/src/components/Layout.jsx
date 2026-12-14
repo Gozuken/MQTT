@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Bell, LayoutGrid, LogOut, Radio } from 'lucide-react'
+import { Bell, LayoutGrid, LogOut, Network, Radio } from 'lucide-react'
 import { api, auth } from '../api'
 import { usePolling } from '../usePolling'
 
@@ -27,6 +27,7 @@ export default function Layout() {
 
         <nav>
           <NavLink to="/" end><LayoutGrid size={18} /> Cihazlar</NavLink>
+          <NavLink to="/network"><Network size={18} /> Ağ haritası</NavLink>
           <NavLink to="/alarms">
             <Bell size={18} /> Alarmlar
             {activeAlarms > 0 && <span className="nav-count">{activeAlarms}</span>}
